@@ -1215,7 +1215,7 @@ return maplibregl$1;
 #mineral-studio #ex-dialog textarea{box-sizing:border-box;resize:vertical;min-height:90px;width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;caret-color:var(--green)}
 #mineral-studio #ex-dialog textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 #mineral-studio .ex-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-#mineral-studio .ex-primary{background:var(--green);color:var(--surface)}
+#mineral-studio .ex-primary{background:light-dark(#245d85,#afd5f2);color:light-dark(#ffffff,#142b3d);border-color:light-dark(#245d85,#afd5f2);font-weight:700}
 #mineral-studio #ex-dialog button,#mineral-studio #ex-dialog select{min-height:44px}
 #mineral-studio #ex-dialog p,#mineral-studio #ex-dialog li{line-height:1.7;overflow-wrap:anywhere}
 #mineral-studio #ex-recommendation h3{font-size:17px;margin-top:24px}
@@ -25225,6 +25225,22 @@ html[data-theme=dark] #mineral-studio.omd-home-view .ms-title.komir-home-banner{
   if(button.hasAttribute('data-delay-add-examples')){event.stopPropagation();rememberDisabled(false);delayReasonSeeded.delete(data);render();}
  });
  host.addEventListener('change',event=>{if(event.target.dataset.cause&&state.screen==='tools'&&state.tool==='delays')queueMicrotask(()=>{if(delayReasonFilter)render();else refreshDelayReasonPanel();});});
+})();
+</script>
+
+<style id="komir-copyright-and-dialog-colors">
+#mineral-studio #ex-dialog .ex-actions .ms-pill{background:var(--surface);color:var(--ink);border-color:var(--line)}
+#mineral-studio #ex-dialog .ex-actions #ex-save-note{background:light-dark(#245d85,#afd5f2);color:light-dark(#ffffff,#142b3d);border-color:light-dark(#245d85,#afd5f2);font-weight:700}
+#mineral-studio .komir-copyright{display:block;padding:10px 23px 16px;color:var(--muted);font-size:12px;line-height:1.6;text-align:center}
+</style>
+<script>
+(()=>{
+ const workspace=document.querySelector('#mineral-studio .ms-workspace');
+ if(workspace&&!workspace.querySelector('.komir-copyright')){
+  const footer=document.createElement('footer');footer.className='komir-copyright';
+  footer.textContent='© KOMIR 광물분석팀. 저작권은 KOMIR 광물분석팀에 있습니다.';
+  workspace.append(footer);
+ }
 })();
 </script>
 </body></html>
